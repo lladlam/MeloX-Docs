@@ -1,38 +1,26 @@
-# MeloX Plugin SDK — development preview
+---
+title: 插件 SDK 使用
+---
 
-RC package/security details and device automation: [RC acceptance](https://github.com/lladlam/MeloX-Android/blob/main/docs/plugin-system/rc-acceptance.md).
-API v1 is unchanged. Newly packed archives include an SHA-256 integrity file; optionally append
-`--sign-key /path/to/private.pem` to `pack` to sign it with an RSA 2048–4096-bit PKCS#8 PEM key.
-Keep private keys outside the repository and plugin ZIP. The host displays a public-key fingerprint;
-first-time trust requires independent verification, and a signature does not certify plugin safety.
+# MeloX 插件 SDK（开发预览）
 
-**Progressive audio only.** HLS (`.m3u8`/`hls`), DASH (`.mpd`/`dash`) and DRM/license configurations
-are unsupported and explicitly rejected by the Android host. Do not declare a playable resolution for
-content the host cannot decode; return an appropriate unavailable/rights state. Standard response schemas
-check structure; DNS, actual content MIME, account/domain authorization and resource limits are host policy.
+RC 包与安全细节、设备自动化说明见 [RC 验收](https://github.com/lladlam/MeloX-Android/blob/main/docs/plugin-system/rc-acceptance.md)。API v1 保持不变。新打包的插件包含 SHA-256 完整性清单；可在 `pack` 时追加 `--sign-key /path/to/private.pem`，用 RSA 2048–4096 位 PKCS#8 PEM 私钥签名。私钥应保存在仓库和插件 ZIP 之外。宿主会显示公钥指纹；首次信任必须通过独立渠道核对，签名也不代表插件本身安全。
 
-The SDK builds and packages API-v1 JavaScript plugins. Android host integration
-is under development: **a successful SDK build does not establish that the plugin
-works on a device**. See [verification](https://github.com/lladlam/MeloX-Android/blob/main/docs/plugin-system/verification.md).
+**仅支持渐进式音频。** HLS（`.m3u8`/`hls`）、DASH（`.mpd`/`dash`）和 DRM/license 配置不受支持，Android 宿主会明确拒绝。不要为宿主无法解码的内容声明可播放结果；应返回标准的不可用或版权状态。标准响应 Schema 只检查结构；DNS、实际内容 MIME、账号/域名授权和资源上限仍由宿主策略检查。
 
-## Supported host surface
+SDK 用于构建和打包 API v1 JavaScript 插件。Android 宿主集成仍在开发中：**SDK 构建成功不代表插件已在设备上验证可用。** 验证记录见 [verification](https://github.com/lladlam/MeloX-Android/blob/main/docs/plugin-system/verification.md)。
 
-The Android source implements `search`, `playback`, `lyrics`, `playlists`, `albums`,
-`artists`, `rankings`, `homeFeed`, `userLibrary`, `favorites`, `download`, and
-`authentication`. These paths are connected to the existing Search, song-action,
-download and plugin Settings UI. API 35 emulator checks now cover runtime/Keystore and a synthetic
-Coil/Media3 path; **full capability UI, API 24, physical-device and OAuth acceptance remain incomplete**.
-The complete required-method table is `schema/manifest.schema.json` →
-`x-capability-methods`; Kotlin and SDK tests check this same contract.
+## 已接入的宿主能力
 
-`examples/catalog` demonstrates every catalog capability using the CC0 test tone;
-`examples/api-token` demonstrates opaque credential requests using a **disposable**
-test token. See [catalog/authentication integration](https://github.com/lladlam/MeloX-Android/blob/main/docs/plugin-system/05-capabilities-and-authentication.md)
-for method signatures, account management, OAuth2/PKCE setup and limits.
+Android 宿主源码已接入 `search`、`playback`、`lyrics`、`playlists`、`albums`、`artists`、`rankings`、`homeFeed`、`userLibrary`、`favorites`、`download`、`authentication` 和 `resolver`。这些路径已接入现有搜索、歌曲操作、下载、插件设置和第三方回退 UI。API 35 转译模拟器已覆盖运行时/Keystore 以及合成 Coil/Media3 路径；**完整能力 UI、API 24、实体设备和 OAuth 验收仍未完成。** 完整必需方法表见 `schema/manifest.schema.json` 的 `x-capability-methods`；Kotlin 与 SDK 测试使用同一份契约。
 
-## Build a plugin
+`examples/catalog` 使用 CC0 测试音展示全部目录能力；`examples/api-token` 使用可丢弃的测试 Token 展示不透明凭据请求；`examples/resolver` 展示第三方回退解析器模板。方法签名、账号管理、OAuth2/PKCE 和限制见[目录/认证接入](https://github.com/lladlam/MeloX-Android/blob/main/docs/plugin-system/05-capabilities-and-authentication.md)。
 
-Node.js 20+ is recommended. Clone [MeloX-Android](https://github.com/lladlam/MeloX-Android), then run from `plugin-sdk/`:
+已发布的轻量解析器示例：[MeloX UNM Resolver](https://github.com/lladlamStudio/melox-unm-resolver)（源码与 Release）。
+
+## 构建插件
+
+建议使用 Node.js 20+。先克隆 [MeloX-Android](https://github.com/lladlam/MeloX-Android)，然后在 `plugin-sdk/` 中执行：
 
 ```sh
 npm ci
@@ -43,18 +31,11 @@ node tools/cli.mjs validate examples/test-tone/manifest.json
 node tools/cli.mjs pack examples/test-tone/manifest.json examples/test-tone/index.ts /tmp/test-tone.melox-plugin
 ```
 
-The pack command bundles the entry as a browser-targeted ES2020 IIFE, installs the
-default export as `globalThis.meloxPlugin`, and writes a ZIP containing
-`manifest.json` and the manifest's entry path. Existing output files are not
-overwritten. Node built-ins, Android classes and app internals are not plugin APIs.
-The output script must fit the Android runtime's 128 KiB limit; the ZIP has a
-4 MiB limit. Both the packer and Android check the script size.
+`pack` 会把入口打包成面向浏览器、目标为 ES2020 的 IIFE，把默认导出安装为 `globalThis.meloxPlugin`，并生成包含 `manifest.json` 和入口文件的 ZIP。已有输出文件不会被覆盖。Node 内置模块、Android 类和应用内部 API 都不是插件 API。输出脚本必须小于 Android 运行时的 128 KiB 限制；ZIP 必须小于 4 MiB。打包器和 Android 都会检查脚本大小。
 
-## Write an adapter
+## 编写适配器
 
-This is the actual SDK calling convention: positional method arguments followed
-by a host context. IDs are opaque strings local to your plugin. The host assigns
-the source ID; never put a third-party platform's raw response into `items`.
+实际调用约定是：方法参数按位置传入，最后一个是宿主上下文。ID 是不透明的字符串，只在插件内部使用。宿主会分配 `SourceId`；不要把第三方平台的原始响应直接放进 `items`。
 
 ```ts
 import { definePlugin, PluginError } from "@melox/plugin-sdk";
@@ -66,7 +47,7 @@ export default definePlugin({
     });
     if (response.status !== 200) throw new PluginError("NETWORK_REQUEST_FAILED");
     const upstream = JSON.parse(response.body);
-    // The plugin owns this conversion, including duration units and pagination.
+    // 平台字段转换（包括时长单位和分页）由插件负责。
     return {
       items: upstream.records.map((song: any) => ({
         id: String(song.key), title: song.name,
@@ -79,75 +60,37 @@ export default definePlugin({
 });
 ```
 
-Replace the sample endpoint and response fields with your own authorized API.
-This snippet demonstrates an adapter; the [test-tone example](https://github.com/lladlam/MeloX-Android/tree/main/plugin-sdk/examples/test-tone)
-is the complete supplied fixture with an actually exercised public audio URL.
-For local SDK use, import `../../src/index.js` as the example does, or build this
-SDK and install its local package in your plugin project. The development package
-is currently marked private and has not been published to npm.
+请把示例接口和响应字段替换为你获得授权的 API。上面的代码只演示适配方式；[test-tone 示例](https://github.com/lladlam/MeloX-Android/tree/main/plugin-sdk/examples/test-tone) 是完整示例，实际使用了公开测试音频。本地开发时可按示例导入 `../../src/index.js`，也可以先构建 SDK 再在插件项目中安装本地包。当前开发包标记为 private，尚未发布到 npm。
 
-## Host context
+## 宿主上下文
 
-- `apiVersion`: `1`.
-- `platform`: `android`, `windows` or `web`; the current Android host supplies
-  `android`. Windows/Web transports are not implemented in this repository.
-- `http.request({url, method?, headers?, body?, credential?})`: Promise of `{status, headers,
-  body}`; body is UTF-8 text, not a browser `Response`. GET/POST only. HTTP error
-  statuses are returned; transport/policy failures reject. Cookies are not managed
-  globally, and response `Set-Cookie` is not exposed.
-- `account`: selected opaque `{id, displayName}` or `null`; never contains tokens.
-  `credential: "active"` requests host-side injection on declared credential domains.
-  Playable/download resolutions may also request `credential: "active"`.
-- `storage.get/set/remove`: per-plugin/account non-secret string storage. Keys match
-  `[A-Za-z0-9_.-]{1,128}`; at most 64 keys, 16 KiB/value and 64 KiB total. Use no
-  credentials here: use the host-managed Keystore account vault. Storage survives package
-  updates and is retained on uninstall in the current implementation.
-- `log.info/warn/error`: per-runtime in-memory logs; at most 32 entries/call,
-  400 characters/entry and 100 retained entries. Script messages are not sent to
-  global logcat. The settings diagnostic viewer shows sanitized event metadata; script log bodies are not retained.
+- `apiVersion`：`1`。
+- `platform`：`android`、`windows` 或 `web`；当前 Android 宿主传入 `android`。本仓库尚未实现 Windows/Web 传输。
+- `http.request({url, method?, headers?, body?, credential?})`：返回 `{status, headers, body}` 的 Promise；`body` 是 UTF-8 文本，不是浏览器 `Response`。只支持 GET/POST。HTTP 错误状态会正常返回；传输或策略失败会 reject。宿主不全局管理 Cookie，也不暴露响应的 `Set-Cookie`。
+- `account`：当前选择的不透明账号 `{id, displayName}` 或 `null`；不包含 Token。`credential: "active"` 请求宿主在声明的凭据域名上注入凭据；播放和下载结果也可以请求该引用。
+- `storage.get/set/remove`：按插件/账号隔离的非秘密字符串存储。键名匹配 `[A-Za-z0-9_.-]{1,128}`；最多 64 个键、单值 16 KiB、总计 64 KiB。不要在这里放凭据，应使用宿主管理的 Keystore 账号保险箱。当前实现中存储会跨包更新保留，卸载后也保留。
+- `log.info/warn/error`：每个运行时内存日志；每次调用最多 32 条、每条 400 字符、最多保留 100 条。脚本消息不会写入全局 logcat。设置页诊断只显示受控事件元数据，不保留脚本日志正文。
 
-Every invocation starts a fresh JS context. Do not rely on module globals
-surviving calls. There is no DOM, WebView, `fetch`, Node.js, timers or platform SDK
-API. Return Promises; use the host context for asynchronous I/O.
+每次调用都会创建新的 JS 上下文，不要依赖调用之间的模块全局状态。没有 DOM、WebView、`fetch`、Node.js、定时器或平台 SDK API。需要异步 I/O 时返回 Promise，并使用宿主上下文。
 
-## Data and errors
+## 数据与错误
 
-- Durations and lyric times are milliseconds; bitrate is bits/second.
-- Page numbers are one-based; page sizes are 1–100. `hasMore` is explicit.
-- Quality values are `standard`, `high`, `lossless`, `hiResolution`, `immersive`,
-  `master`. Report the actual resolved quality rather than echoing the request.
-- Playback uses `type` discriminants, `headers` and optional `expiresAtEpochMs`.
-  Never return a DRM bypass or a platform raw URL object.
-- Lyrics are sorted `lines` with `timeMs` and `text`; optional duration,
-  translation and romanization use the same line. Plain lyrics set
-  `isUnsynchronized: true`.
-- Missing methods/unsupported capabilities must be omitted from the manifest.
-  Throw `PluginError("UNSUPPORTED_OPERATION")` when applicable; do not fabricate
-  empty results to claim support.
+- 时长和歌词时间单位为毫秒；码率单位为 bit/s。
+- 页码从 1 开始；每页 1–100 条。`hasMore` 必须显式返回。
+- 音质取值为 `standard`、`high`、`lossless`、`hiResolution`、`immersive`、`master`。请返回实际解析到的音质，不要直接回显请求值。
+- 播放结果使用 `type` 判别，支持 `headers` 和可选的 `expiresAtEpochMs`。不得返回 DRM 绕过结果或平台原始 URL 对象。
+- 歌词按 `lines` 排序，每行包含 `timeMs` 和 `text`；可选时长、翻译和罗马音在同一行返回。纯文本歌词设置 `isUnsynchronized: true`。
+- 未实现的方法或能力必须从 Manifest 中省略。需要时可抛出 `PluginError("UNSUPPORTED_OPERATION")`；不要伪造空结果来声称支持。
+- `resolver` 是第三方回退专用能力：`resolveFallback(track, quality, host)` 收到的是**其他来源**的歌曲（`track.source` 为 `netease` 等，`track.id` 为对应资源 ID）。它可以返回短时效的 HTTP(S) 渐进式音频直链，包括不在 `networkDomains` 内的 CDN；但不能使用 `credential: "active"`，HLS/DASH/DRM 和预览片段也不会被当作完整音频。解析器插件不参与主音源和目录选择。
 
-See [Manifest schema](./manifest.schema.json), [protocol schema](./protocol-v1.schema.json) and [SDK types](https://github.com/lladlam/MeloX-Android/blob/main/plugin-sdk/src/types.ts). Schemas describe the
-core wire shape; UTF-8 byte limits, permissions and cross-field invariants are
-additional host checks. Kotlin currently uses explicit validators plus shared
-manifest fixtures, not generated classes. Full model conformance is still pending.
+Manifest Schema、协议 Schema 与 SDK 类型见 [Manifest schema](./manifest.schema.json)、[Protocol schema](./protocol-v1.schema.json) 和 [SDK 类型](https://github.com/lladlam/MeloX-Android/blob/main/plugin-sdk/src/types.ts)。Schema 描述核心传输结构；UTF-8 字节上限、权限和跨字段约束由宿主额外检查。Kotlin 目前使用显式校验器和共享 Manifest fixture，尚未生成全部模型类，完整模型一致性仍在推进。
 
-## Install, update and debug
+## 安装、更新与调试
 
-Android Settings → Extensions → Music source plugins has Import/Update, Enable,
-Disable and Uninstall actions. New installs are disabled. Enabling first loads the
-entry and checks declared methods in the worker, then registers the Provider.
-Select an enabled source in the service center, plugin Settings or existing Search screen.
+Android 设置 → 音乐源插件提供导入/更新、启用、禁用和卸载。新安装默认禁用。启用时先在隔离 worker 中加载入口并检查声明方法，再注册 Provider。可在服务页、插件设置或现有搜索页选择已启用的音源。
 
-Updates require the same ID and strictly higher SemVer precedence. The new entry
-is prepared before the existing package is replaced using Android `AtomicFile`.
-A preparation/write failure keeps the previous package; enabled providers are
-swapped in the shared registry. RC builds also verify package integrity and optional publisher signatures;
-publisher changes require explicit approval bound to the candidate archive hash. Local TOFU records
-survive uninstall; they are not a global publisher certificate or a guarantee that plugin code is safe.
+更新要求相同 ID 且版本严格更高。新入口会先准备好，再用 Android `AtomicFile` 替换旧包；准备或写入失败时保留旧包。已启用的 Provider 会在共享 registry 中原子替换。RC 构建还会校验包完整性和可选的发布者签名；发布者变化必须绑定候选包的哈希并显式批准。本地 TOFU 记录在卸载后保留，但它不是全局发布者证书，也不保证插件代码安全。
 
-Disable/uninstall removes the Provider, not saved tracks or listening history.
-Missing sources retain their IDs and fail resolution rather than becoming
-NetEase. Downgrading to older MeloX releases is **not** validated as lossless.
+禁用/卸载会移除 Provider，但不会删除已保存的歌曲或收听历史。缺失来源会保留原始 ID 并在解析时失败，不会自动变成网易云。降级到旧版 MeloX **不保证**数据无损。
 
-See [protocol](./protocol-v1.md),
-[runtime/security](./runtime-and-security.md) and
-[remaining work](https://github.com/lladlam/MeloX-Android/blob/main/docs/plugin-system/remaining-work.md).
+另见[协议](./protocol-v1.md)、[运行时/安全](./runtime-and-security.md)和[未完成事项](https://github.com/lladlam/MeloX-Android/blob/main/docs/plugin-system/remaining-work.md)。
