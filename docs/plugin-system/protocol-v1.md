@@ -4,7 +4,7 @@ API v1 使用标准 JSON 对象；插件负责平台字段和错误转换，宿�
 
 ## 能力与必需方法
 
-| Manifest capability | 插件方法 |
+| Manifest 能力 | 插件方法 |
 | --- | --- |
 | search | `search` |
 | playback | `resolvePlayback` |
