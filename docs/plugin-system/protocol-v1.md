@@ -51,12 +51,12 @@ API v1 使用标准 JSON 对象；插件负责平台字段和错误转换，宿�
 
 分页从 1 开始，pageSize 为 1–100，响应必须匹配请求并明确 `hasMore`；时间为毫秒，码率为 bit/s。`resolvePlayback`/`resolveDownload` 返回标准播放状态，渐进式 playable URL 和每次请求的 headers；可请求 `credential: "active"`，凭据由宿主按声明域名注入。HLS、DASH 和 DRM 不受支持。
 
-`resolver` 只用于第三方回退：`resolveFallback(track, quality)` 收到其他来源的歌曲（`track.source` 加 `track.id`，以及标题、歌手、时长等元数据），返回标准 `PlaybackResolution`。它允许返回短时效的 HTTP(S) CDN 直链，不要求属于 `networkDomains`，但仍拒绝 `credential: "active"`、HLS/DASH/DRM 和预览片段。纯解析器插件不出现在主音源或目录选择中，只在第三方回退阶段运行。
+`resolver` 只用于第三方回退：`resolveFallback(track, quality, host)` 收到其他来源的歌曲（`track.source` 加 `track.id`，以及标题、歌手、时长等元数据），返回标准 `PlaybackResolution`。它允许返回短时效的 HTTP(S) CDN 直链，不要求属于 `networkDomains`，但仍拒绝 `credential: "active"`、HLS/DASH/DRM 和预览片段。纯解析器插件不出现在主音源或目录选择中，只在第三方回退阶段运行。
 
 歌词使用按时间排序的行，包含 `timeMs`、`text`，可选翻译和罗马音。目录、推荐、收藏及下载的精确字段和可空性请以 schema 与 SDK 类型为准。共享 fixture 已用于 Kotlin、Schema 和隔离 QuickJS 子集；模型尚非代码生成，不能推断任意恶意输入均已覆盖。
 
 ## 认证与错误
 
-支持 `none`、`apiToken` 和 `oauth2Pkce`。OAuth 只支持公开客户端授权码 + S256 PKCE、系统浏览器和固定回调 `com.lladlam.melox.plugin:/oauth2redirect`；不支持 client secret、设备码或 WebView/Cookie 登录。宿主不向脚本暴露 Token，插件通过 `host.account` 获取不含凭据的账号摘要。真实浏览器及公网服务端到端验收仍待执行。
+SDK 支持 `none`、`apiToken`、`oauth2Pkce` 和 `session`。会话模式需要声明凭据域名和字段，登录域与可选的 Cookie 导入还受宿主策略限制。具体字段见 [PluginManifest](https://github.com/MeloX-Third/MeloX-Android/blob/main/plugin-sdk/src/manifest.ts)。OAuth 只支持公开客户端授权码 + S256 PKCE、系统浏览器和固定回调 `com.lladlam.melox.plugin:/oauth2redirect`；该 OAuth 流程不支持 client secret、设备码或嵌入式 WebView 登录。宿主不向脚本暴露 Token，插件通过 `host.account` 获取不含凭据的账号摘要。真实浏览器及公网服务端到端验收仍待执行。
 
 通过 `PluginError` 返回受控错误码；不要把 Token、URL 参数或上游异常正文写入错误与日志。参见 [SDK 使用](./sdk.md) 和 [运行时安全](./runtime-and-security.md)。

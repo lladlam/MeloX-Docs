@@ -20,7 +20,7 @@ Android 宿主源码已接入 `search`、`playback`、`lyrics`、`playlists`、`
 
 ## 构建插件
 
-以下命令使用 Node.js 22 和 npm。先克隆 [MeloX-Android](https://github.com/MeloX-Third/MeloX-Android)，然后在 `plugin-sdk/` 中执行：
+以下命令使用 Node.js 22 和 npm。先克隆 [MeloX-Android](https://github.com/MeloX-Third/MeloX-Android)，然后在仓库根目录进入 `plugin-sdk/`。请保留同一份仓库里的 android 目录，测试会读取宿主脚本。已克隆仓库时跳过第一行。
 
 ```sh
 git clone https://github.com/MeloX-Third/MeloX-Android.git
@@ -106,13 +106,13 @@ export default definePlugin({
 });
 ```
 
-请把示例接口和响应字段替换为你获得授权的 API。上面的代码只演示适配方式；[test-tone 示例](https://github.com/MeloX-Third/MeloX-Android/tree/main/plugin-sdk/examples/test-tone) 是完整示例，实际使用了公开测试音频。本地开发时可按示例导入 `../../src/index.js`，也可以先构建 SDK 再在插件项目中安装本地包。当前开发包标记为 private，尚未发布到 npm。
+请把示例接口和响应字段替换为你获得授权的 API。上面的代码只演示适配方式。使用前需将实际 API 主机名加入 networkDomains，并为异常响应和空数据编写测试；[test-tone 示例](https://github.com/MeloX-Third/MeloX-Android/tree/main/plugin-sdk/examples/test-tone) 是完整示例，实际使用了公开测试音频。本地开发时可按示例导入 `../../src/index.js`，也可以先构建 SDK 再在插件项目中安装本地包。当前开发包标记为 private，尚未发布到 npm。
 
 ## 宿主上下文
 
 - `apiVersion`：`1`。
 - `platform`：`android`、`windows` 或 `web`；当前 Android 宿主传入 `android`。本仓库尚未实现 Windows/Web 传输。
-- `http.request({url, method?, headers?, body?, credential?})`：返回 `{status, headers, body}` 的 Promise；`body` 是 UTF-8 文本，不是浏览器 `Response`。只支持 GET/POST。HTTP 错误状态会正常返回；传输或策略失败会 reject。宿主不全局管理 Cookie，也不暴露响应的 `Set-Cookie`。
+- `http.request({url, method?, headers?, body?, credential?})`：返回 `{status, headers, body}` 的 Promise；`body` 是 UTF-8 文本，不是浏览器 `Response`。普通请求使用 GET 或 POST。PUT 和 DELETE 仅限符合授权策略的账号写入，局域网模式另有约束。响应默认 UTF-8，可用 `responseEncoding: "base64"` 接收二进制内容。HTTP 错误状态会正常返回；传输或策略失败会 reject。单次响应默认 64 KiB，`maxResponseBytes` 可设为 1 至 98304 的整数，Base64 模式下原始内容最多 90 KiB。宿主不全局管理 Cookie，也不暴露响应的 `Set-Cookie`。
 - `account`：当前选择的不透明账号 `{id, displayName}` 或 `null`；不包含 Token。`credential: "active"` 请求宿主在声明的凭据域名上注入凭据；播放和下载结果也可以请求该引用。
 - `storage.get/set/remove`：按插件/账号隔离的非秘密字符串存储。键名匹配 `[A-Za-z0-9_.-]{1,128}`；最多 64 个键、单值 16 KiB、总计 64 KiB。不要在这里放凭据，应使用宿主管理的 Keystore 账号保险箱。当前实现中存储会跨包更新保留，卸载后也保留。
 - `log.info/warn/error`：每个运行时内存日志；每次调用最多 32 条、每条 400 字符、最多保留 100 条。脚本消息不会写入全局 logcat。设置页诊断只显示受控事件元数据，不保留脚本日志正文。

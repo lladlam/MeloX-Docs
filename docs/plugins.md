@@ -18,6 +18,17 @@ description: 在 Android 插件市场获取插件，管理权限和账号，排�
 
 也可以从项目的 GitHub Releases 下载 `.melox-plugin` 附件，在 **设置 → 插件 → 导入 / 更新插件包** 中选择原文件。不要解压，也不要选择 GitHub 自动生成的源码压缩包。LX 脚本请走[第三方音源入口](music-sources.md)。
 
+<details>
+<summary>查看 Android 插件管理与解析器详情截图</summary>
+
+| 设置 → 插件 | UNM Resolver 详情 |
+|---|---|
+| ![插件管理页，第一项为插件市场](../static/img/plugin-settings.png) | ![解析器详情页，含确认安装、说明和权限](../static/img/plugin-resolver.png) |
+
+截图来自 Android 开发版在 APKSim 中的测试，使用候选市场索引。版本、包大小和说明会随发布变化。
+
+</details>
+
 ## 启用后在哪里使用
 
 | 想做什么 | 下一步 |
