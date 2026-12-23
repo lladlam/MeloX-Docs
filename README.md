@@ -1,6 +1,6 @@
 # MeloX 文档
 
-弥乐 Android 用户帮助文档，基于 Docusaurus 3 构建，计划部署到腾讯云 EdgeOne Pages：<https://md.lladlam.top>。
+弥乐使用与插件开发文档，基于 Docusaurus 3 构建，计划部署到腾讯云 EdgeOne Pages：<https://md.lladlam.top>。
 
 ## 本地开发
 
@@ -34,5 +34,9 @@ Docusaurus 生成的静态文件位于 `build/`。EdgeOne Pages 项目构建配�
 
 弥乐 Android 项目使用 GPL-3.0-or-later。第三方引用页面可能有独立的版权和许可声明；请以对应原始来源为准。
 
-- 应用仓库：[lladlam/MeloX-Android](https://github.com/lladlam/MeloX-Android)
-- 问题反馈：[GitHub Issues](https://github.com/lladlam/MeloX-Android/issues)
+- 应用仓库：[MeloX-Third/MeloX-Android](https://github.com/MeloX-Third/MeloX-Android)
+- 问题反馈：[GitHub Issues](https://github.com/MeloX-Third/MeloX-Android/issues)
+
+## 维护插件文档
+
+使用指南位于 docs/plugins.md。开发指南位于 docs/plugin-system，协议表来自 Android 仓库 plugin-sdk/schema/manifest.schema.json 的 x-capability-methods。协议变化时同步两份 JSON Schema，并核对 SDK 示例、市场 verify.py 与 sync.py。发布前运行 npm ci、npm run typecheck 和 npm run build。
