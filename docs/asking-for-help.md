@@ -21,7 +21,7 @@ toc_max_heading_level: 3
     <div><b>03</b><strong>附证据</strong><span>版本、错误信息、必要日志</span></div>
   </div>
   <div className="help-guide-projects" aria-label="选择问题反馈项目">
-    <a href="https://github.com/lladlam/MeloX-Android/issues"><span>Android</span><b>反馈问题 <span aria-hidden="true">↗</span></b></a>
+    <a href="https://github.com/MeloX-Third/MeloX-Android/issues"><span>Android</span><b>反馈问题 <span aria-hidden="true">↗</span></b></a>
     <a href="https://github.com/lladlam/MeloX-Windows/issues"><span>Windows</span><b>反馈问题 <span aria-hidden="true">↗</span></b></a>
     <a href="https://github.com/lladlam/MeloX-Linux/issues"><span>Linux</span><b>反馈问题 <span aria-hidden="true">↗</span></b></a>
   </div>
@@ -65,7 +65,7 @@ toc_max_heading_level: 3
 
 问题应发到**发生问题的平台项目**：
 
-- [Android Issues](https://github.com/lladlam/MeloX-Android/issues)
+- [Android Issues](https://github.com/MeloX-Third/MeloX-Android/issues)
 - [Windows Issues](https://github.com/lladlam/MeloX-Windows/issues)
 - [Linux Issues](https://github.com/lladlam/MeloX-Linux/issues)
 
@@ -113,7 +113,7 @@ toc_max_heading_level: 3
 
 例如，“播放坏了”无法判断问题在哪。可以改写为：
 
-> Android 0.7.1，Pixel 8，Android 16。选择网易云音源，播放两首歌曲都正常；连接某型号 USB DAC，在系统授权后选择“USB 独占”，播放页进度正常增长，但 DAC 没有声音。切回手机扬声器后有声音。每次都能复现。尚未尝试其他 DAC。
+> Android 0.8.1，Pixel 8，Android 16。选择网易云音源，播放两首歌曲都正常；连接某型号 USB DAC，在系统授权后选择“USB 独占”，播放页进度正常增长，但 DAC 没有声音。切回手机扬声器后有声音。每次都能复现。尚未尝试其他 DAC。
 
 这段描述给出了范围、对照结果和复现频率，没有先猜测原因。若问题只涉及某首歌曲或账号权限，可用能公开的信息说明；不愿公开歌曲记录时，描述音源、资源类型和失败现象即可。
 
@@ -222,3 +222,7 @@ Android 可从“设置 → 关于”导出 MeloX 全部日志。Windows/Linux �
 ## 上游指南
 
 希望了解更多通用提问建议，请阅读上游[《提问的智慧》中文指南](https://github.com/ryanhanwu/How-To-Ask-Questions-The-Smart-Way/blob/main/README-zh_CN.md)。本页参考其原则并按弥乐项目情况改写；上游作者不提供弥乐支持。
+
+## Android 插件相关说明
+
+请注明插件名称、ID、旧版与新版、安装渠道、是否已启用，以及问题出现在搜索、下载、安装、授权还是运行阶段。若可复现，请附去除账号信息的步骤。不要上传凭据、私钥或私人服务器地址。 参见[插件使用指南](plugins.md)。

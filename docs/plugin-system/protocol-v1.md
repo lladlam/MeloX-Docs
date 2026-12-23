@@ -1,6 +1,6 @@
 # 插件 API v1：协议与能力
 
-API v1 使用标准 JSON 对象；插件负责平台字段和错误转换，宿主不直接读取第三方平台响应。SDK 的 [TypeScript 接口](https://github.com/lladlam/MeloX-Android/blob/main/plugin-sdk/src/types.ts)、[Manifest schema](./manifest.schema.json) 和 [响应 schema](./protocol-v1.schema.json) 定义字段；实际网络权限、资源上限和跨字段条件由宿主另行检查。
+API v1 使用标准 JSON 对象；插件负责平台字段和错误转换，宿主不直接读取第三方平台响应。SDK 的 [TypeScript 接口](https://github.com/MeloX-Third/MeloX-Android/blob/main/plugin-sdk/src/types.ts)、[Manifest schema](./manifest.schema.json) 和 [响应 schema](./protocol-v1.schema.json) 定义字段；实际网络权限、资源上限和跨字段条件由宿主另行检查。
 
 ## 能力与必需方法
 
@@ -9,18 +9,41 @@ API v1 使用标准 JSON 对象；插件负责平台字段和错误转换，宿�
 | search | `search` |
 | playback | `resolvePlayback` |
 | lyrics | `lyrics` |
-| playlists | `playlists`, `searchPlaylists`, `playlistDetail` |
-| albums | `searchAlbums`, `albumDetail` |
-| artists | `searchArtists`, `artistDetail` |
-| rankings | `rankings`, `rankingTracks` |
+| playlists | `playlists`、`searchPlaylists`、`playlistDetail` |
+| catalogSearch | `searchPlaylists`、`searchAlbums`、`searchArtists` |
+| playlistWrite | `writablePlaylists`、`addTrackToPlaylist` |
+| playlistCreate | `createPlaylist` |
+| playlistRename | `renamePlaylist` |
+| playlistDelete | `deletePlaylist` |
+| playlistRemoveMember | `removePlaylistMember` |
+| playlistReorder | `movePlaylistMember` |
+| albums | `searchAlbums`、`albumDetail` |
+| artists | `searchArtists`、`artistDetail` |
+| supplementalCatalog | `cloudTracks`、`podcasts`、`podcastEpisodes`、`podcastCategories` |
+| recognitionRanking | `recognitionOrder` |
+| lyricLookup | `lyricLookup` |
+| mediaSelection | `mediaOrder` |
+| privateMessageRead | `privateMessageRead` |
+| libraryMutation | `libraryMutation` |
+| sessionAdapter | `sessionTracks`、`sessionPlaylists`、`sessionFavorite`、`sessionLyrics` |
+| libraryHistory | `favoriteTrackIds`、`recentTracks` |
+| subscriptionStatus | `subscriptionStatus` |
+| community | `trackComments`、`commentReplies`、`trackWiki` |
+| recommendations | `recommendations` |
+| rankings | `rankings`、`rankingTracks` |
 | homeFeed | `homeFeed` |
-| userLibrary | `accountSummary`, `userPlaylists`, `savedAlbums`, `followedArtists` |
-| favorites | `isFavorite`, `setFavorite` |
-| download | `resolveDownload` |
+| userLibrary | `accountSummary`、`userPlaylists`、`savedAlbums`、`followedArtists` |
+| favorites | `isFavorite`、`setFavorite` |
+| favoriteTracksRead | `favoriteTracksPage` |
 | authentication | `authenticationStatus` |
+| download | `resolveDownload` |
 | resolver | `resolveFallback` |
+| localMedia | 由宿主管理，无额外入口方法 |
+| ui | `uiPage`、`uiAction` |
 
-只声明插件实际实现的能力；启用前宿主检查声明的方法。方法参数以 SDK 类型为准，`host` 始终是最后一个参数。参考 [catalog 示例](https://github.com/lladlam/MeloX-Android/tree/main/plugin-sdk/examples/catalog)。
+表格取自 SDK 清单的 x-capability-methods。声明能力不会自动授予账号、媒体、写入或宿主专用适配权限。涉及服务专用授权时，请同时核对宿主的接入条件。
+
+只声明插件实际实现的能力；启用前宿主检查声明的方法。方法参数以 SDK 类型为准，`host` 始终是最后一个参数。参考 [catalog 示例](https://github.com/MeloX-Third/MeloX-Android/tree/main/plugin-sdk/examples/catalog)。
 
 ## Manifest 与数据
 

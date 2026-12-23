@@ -84,8 +84,10 @@ const config: Config = {
           position: 'left',
           label: '使用指南',
         },
+        {type: 'doc', docId: 'plugins', label: '使用插件', position: 'left'},
+        {type: 'doc', docId: 'plugin-system/index', label: '编写插件', position: 'left'},
         {
-          href: 'https://github.com/lladlam/MeloX-Android',
+          href: 'https://github.com/MeloX-Third/MeloX-Android',
           label: 'Android GitHub',
           position: 'right',
         },
@@ -117,7 +119,7 @@ const config: Config = {
           items: [
             {
               label: 'Android 发布下载',
-              href: 'https://github.com/lladlam/MeloX-Android/releases',
+              href: 'https://github.com/MeloX-Third/MeloX-Android/releases',
             },
             {
               label: 'Windows 项目',

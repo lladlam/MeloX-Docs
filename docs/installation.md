@@ -7,9 +7,13 @@ sidebar_position: 2
 
 本页仅适用于 Android APK。Windows 与 Linux 客户端的状态和入口见[平台与版本状态](platforms)。
 
+## 选择版本
+
+日常使用可选正式版。需要独立插件市场时，请查看 [Android 开发版](https://github.com/MeloX-Third/MeloX-Android/releases/tag/dev-latest) 的构建提交。本文的市场操作对应 main 合并 [#185](https://github.com/MeloX-Third/MeloX-Android/pull/185) 后的版本。开发版和正式版各自保存设置与账号，安装开发版不会迁移正式版数据。请保留原应用，先核对数据再考虑切换。
+
 ## 下载正式版
 
-前往 [GitHub Releases](https://github.com/lladlam/MeloX-Android/releases/latest) 下载最新正式版。发布页提供按 CPU 架构拆分的 APK：
+前往 [GitHub Releases](https://github.com/MeloX-Third/MeloX-Android/releases/latest) 下载最新正式版。发布页提供按 CPU 架构拆分的 APK：
 
 - `arm64-v8a`：绝大多数近年 Android 手机和平板使用此版本。
 - `armeabi-v7a`：仅用于仍运行 32 位系统或 32 位应用环境的设备。
@@ -26,7 +30,7 @@ sidebar_position: 2
 
 ## 正式版与开发版
 
-开发版发布在 [`dev-latest`](https://github.com/lladlam/MeloX-Android/releases/tag/dev-latest)，用于体验尚未进入正式版的改动。开发版使用 `.dev` 独立包名和 Android debug 签名，通常可与正式版并存，但不能覆盖正式版安装。开发版也可能存在未完成或回归问题；不同构建机生成的 debug 签名可能不同，旧开发版不一定能被新开发版直接覆盖。
+开发版发布在 [`dev-latest`](https://github.com/MeloX-Third/MeloX-Android/releases/tag/dev-latest)，用于体验尚未进入正式版的改动。开发版使用 `.dev` 独立包名和 Android debug 签名，通常可与正式版并存，但不能覆盖正式版安装。开发版也可能存在未完成或回归问题；不同构建机生成的 debug 签名可能不同，旧开发版不一定能被新开发版直接覆盖。
 
 ## 安装失败时
 

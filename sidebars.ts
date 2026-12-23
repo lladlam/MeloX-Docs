@@ -22,12 +22,12 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: '功能指南',
-      items: ['music-sources', 'playback-and-lyrics', 'downloads', 'device-output', 'lan-cast', 'usb-audio'],
+      items: ['plugins', 'music-sources', 'playback-and-lyrics', 'downloads', 'device-output', 'lan-cast', 'usb-audio'],
     },
     {
       type: 'category',
-      label: '插件开发（预览）',
-      items: ['plugin-system/index', 'plugin-system/sdk', 'plugin-system/protocol-v1', 'plugin-system/runtime-and-security'],
+      label: '插件开发',
+      items: ['plugin-system/index', 'plugin-system/sdk', 'plugin-system/publishing', 'plugin-system/protocol-v1', 'plugin-system/runtime-and-security'],
     },
     {
       type: 'category',

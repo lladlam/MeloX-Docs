@@ -9,11 +9,11 @@ sidebar_position: 2
 
 ## Android
 
-- **项目**：[MeloX-Android](https://github.com/lladlam/MeloX-Android)
-- **状态**：提供正式版；本文档的 Android 专属指南以 Android **0.7.1** 为版本基线。
-- **下载**：[GitHub Releases](https://github.com/lladlam/MeloX-Android/releases/latest)
+- **项目**：[MeloX-Android](https://github.com/MeloX-Third/MeloX-Android)
+- **状态**：提供正式版；本文档的 Android 专属指南以 Android **0.8.1** 为版本基线。[插件市场](plugins.md)按 Android main 编写，正式版可能尚未包含。
+- **下载**：[GitHub Releases](https://github.com/MeloX-Third/MeloX-Android/releases/latest)
 - **适用文档**：[下载与安装](installation)、[首次启动](first-launch)、[USB 独占输出](usb-audio)、[DLNA 与 MiPlay](device-output)。
-- **问题反馈**：[MeloX-Android Issues](https://github.com/lladlam/MeloX-Android/issues)。
+- **问题反馈**：[MeloX-Android Issues](https://github.com/MeloX-Third/MeloX-Android/issues)。
 
 ## Windows
 

@@ -1,23 +1,27 @@
 ---
-title: 音乐源插件开发
-description: 使用 MeloX Plugin SDK 开发、打包和管理动态音乐源
+title: 插件开发入门
+description: 从选择能力、构建示例到发布 MeloX 插件。
 ---
 
-# MeloX 音乐源插件（RC 开发预览）
+# 编写 MeloX 插件
 
-插件作者负责将获授权的第三方 API 转换为 MeloX 的标准模型；宿主提供受限网络、普通存储、账号管理与播放接线。API 保持 v1。当前为 RC 开发预览，不代表所有设备、第三方服务或安全场景已完成验收。
+只想使用现成插件？从[安装与管理](../plugins.md)开始。以下步骤面向 Android 插件作者，基于 [MeloX-Android 的 plugin-sdk](https://github.com/MeloX-Third/MeloX-Android/tree/main/plugin-sdk)。
 
-- [SDK 使用、示例与打包](./sdk.md)
-- [API v1 协议与能力](./protocol-v1.md)
-- [运行时、生命周期和安全边界](./runtime-and-security.md)
-- [Manifest Schema](./manifest.schema.json) 与 [Protocol Schema](./protocol-v1.schema.json)
+## 先选一个最小目标
 
-## 当前支持范围
+| 目标 | 从哪里开始 | 如何判断成功 |
+|---|---|---|
+| 提供歌曲搜索、播放和歌词 | [test-tone](https://github.com/MeloX-Third/MeloX-Android/tree/main/plugin-sdk/examples/test-tone) | 启用后搜索任意非空关键词，第一页出现测试音，播放时可查看歌词。 |
+| 浏览歌单、专辑和歌手 | [catalog](https://github.com/MeloX-Third/MeloX-Android/tree/main/plugin-sdk/examples/catalog) | 首次加载、翻页和空结果都能正确返回。 |
+| 使用受保护的服务 | [api-token](https://github.com/MeloX-Third/MeloX-Android/tree/main/plugin-sdk/examples/api-token) | 分别测试未登录、授权、凭据过期和退出。仅使用测试账号。 |
+| 解析其他来源的歌曲 | [resolver](https://github.com/MeloX-Third/MeloX-Android/tree/main/plugin-sdk/examples/resolver) | 不注册为主音源，在明确启用的回退阶段返回可用结果或不可用原因。 |
+| 添加插件界面 | [ui](https://github.com/MeloX-Third/MeloX-Android/tree/main/plugin-sdk/examples/ui) | 声明的页面和操作出现在对应入口。 |
 
-Android 宿主源码已接入 search、playback、lyrics、playlists、albums、artists、rankings、homeFeed、userLibrary、favorites、download、authentication 和 resolver。插件可选择声明实际实现的能力。Token 和 OAuth2 授权码 + PKCE 使用宿主管理的账号；仅支持渐进式媒体，HLS、DASH 和 DRM 不支持。
+## 开发顺序
 
-## 已发布的解析器示例
+1. [构建 SDK 和示例](sdk.md)，用自己的稳定 ID 创建插件。SDK 目前随仓库提供，未发布到 npm。
+2. 按 [API v1 能力表](protocol-v1.md)实现必需方法。对照 [Manifest Schema](./manifest.schema.json) 和 [响应 Schema](./protocol-v1.schema.json) 校验字段。
+3. 按[运行时与安全边界](runtime-and-security.md)检查网络、账号、数据和资源限制。只处理有权访问的内容。
+4. 本地导入，分别验证安装、启用、操作、更新、禁用、卸载和重装。按[发布指南](publishing.md)上传正式附件并提交市场索引。
 
-[MeloX UNM Resolver](https://github.com/lladlamStudio/melox-unm-resolver) 是一个独立的 `resolver` 插件示例：在官方音源和内置跨平台匹配失败后，用 pyncmd 音源返回网易云歌曲的播放 URL。源码与 [Release](https://github.com/lladlamStudio/melox-unm-resolver/releases) 均在 GitHub；它不是杜比大喇叭的 Xposed 模块，也不需要本地 Node 服务。
-
-SDK 是 MeloX-Android 仓库中的开发包，尚未发布到 npm。构建 SDK 成功不等于插件在设备上通过验收。API 35 转译模拟器已完成实际签名包导入、搜索、正常服务播放、歌词/队列和后台/熄屏子集；API 24、实体设备完整矩阵、真实 OAuth 浏览器回调、受控网络和旧版迁移仍待验收。具体结果请查 [验证记录](https://github.com/lladlam/MeloX-Android/blob/main/docs/plugin-system/verification.md)。
+本文的通用打包与市场流程面向 **API v1**。设置中的只读 V2 审核入口有独立限制，不能把 v1 清单的版本号改为 2 就按相同流程发布。开发版与正式版的能力可能不同，请在 README 中标注实际验证过的宿主版本。

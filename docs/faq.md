@@ -9,6 +9,10 @@ sidebar_position: 3
 
 正常播放不需要 Root。USB 独占输出也通过 Android 的 USB 授权和已授权设备接口工作，不要求 Root；但它只支持有限的 UAC1 配置。
 
+### 为什么已安装插件却无法切换音源？
+
+安装和启用是两个步骤。先在“设置 → 插件”检查状态。只有提供音乐来源的插件才能作为主音源，UNM Resolver 一类解析器仅参与回退。参见[插件指南](plugins.md)。
+
 ### 所有第三方音源都能用吗？
 
 不能保证。第三方音源依赖外部脚本和服务，可能失效、限流、受地区限制或只提供试听资源。请只导入可信来源的脚本，并先阅读第三方音源协议。
@@ -39,4 +43,4 @@ sidebar_position: 3
 
 ### 在哪里报告问题？
 
-可通过 [GitHub Issues](https://github.com/lladlam/MeloX-Android/issues) 反馈。请按[如何有效反馈问题](asking-for-help)提供复现步骤；分享日志前检查并移除账号或 URL 中的敏感信息。
+可通过 [GitHub Issues](https://github.com/MeloX-Third/MeloX-Android/issues) 反馈。请按[如何有效反馈问题](asking-for-help)提供复现步骤；分享日志前检查并移除账号或 URL 中的敏感信息。
